@@ -1,3 +1,4 @@
+import { ProcedurePhotoUpload } from './components/ProcedurePhotoUpload';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Calendar,
@@ -2195,21 +2196,19 @@ export default function App() {
                 </div>
 
                 <div>
-                  <label className="flex items-center justify-between text-xs font-medium text-stone-700 mb-1">
-                    <span className="inline-flex items-center gap-1">
-                      <ImageIcon className="w-3.5 h-3.5 text-stone-400" />
-                      {t.servicePhotoLabel}
-                    </span>
-                    <span className="text-[11px] text-stone-400">{t.optionalBadge}</span>
-                  </label>
-                  <input
-                    type="url"
-                    value={servicePhotoInput}
-                    onChange={(e) => setServicePhotoInput(e.target.value)}
-                    placeholder={t.servicePhotoPlaceholder}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500"
-                  />
-                </div>
+  <label className="flex items-center justify-between text-xs font-medium text-stone-700 mb-1">
+    <span className="inline-flex items-center gap-1">
+      <ImageIcon className="w-3.5 h-3.5 text-stone-400" />
+      {t.servicePhotoLabel}
+    </span>
+    <span className="text-[11px] text-stone-400">{t.optionalBadge}</span>
+  </label>
+  <ProcedurePhotoUpload
+    userId={session?.user?.id}
+    currentUrl={servicePhotoInput}
+    onUploaded={(url) => setServicePhotoInput(url)}
+  />
+</div>
 
                 <div>
                   <label className="block text-xs font-medium text-stone-700 mb-1">
