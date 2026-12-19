@@ -718,11 +718,17 @@ export default function App() {
       }
     });
 
-    const {
-      data: { subscription }
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-    });
+   const {
+  data: { subscription }
+} = supabase.auth.onAuthStateChange((event, nextSession) => {
+  if (event === 'TOKEN_REFRESHED') return;
+
+  setSession((prevSession) => {
+    const prevId = prevSession?.user?.id ?? null;
+    const nextId = nextSession?.user?.id ?? null;
+    return prevId === nextId ? prevSession : nextSession;
+  });
+});
 
     return () => subscription.unsubscribe();
   }, [isClientPublicMode]);
